@@ -1,5 +1,11 @@
 # OPD Register
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="app-opd-register — A daily OPD register for multi-location clinics — month register, dashboard, day-wise statistics, print and Excel. Offline, no account, no server." width="100%">
+</p>
+<!-- visual:end -->
+
 [![Live](docs/assets/badge-live.svg)](https://drsamonline.github.io/app-opd-register/play/)
 ![Offline](docs/assets/badge-offline.svg)
 ![Tests](docs/assets/badge-tests.svg)
