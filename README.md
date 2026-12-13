@@ -2,7 +2,7 @@
 
 <!-- visual:start -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="app-opd-register — A daily OPD register for multi-location clinics — month register, dashboard, day-wise statistics, print and Excel. Offline, no account, no server." width="100%">
+  <img src="assets/readme/card.svg" alt="app-opd-register: A daily OPD register for multi-location clinics - month register, dashboard, day-wise statistics, print and Excel. Offline, no account, no server." width="100%">
 </p>
 <!-- visual:end -->
 
