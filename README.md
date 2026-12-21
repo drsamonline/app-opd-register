@@ -246,3 +246,10 @@ Nothing is gated behind it: no accounts, no tracking, no network requests.
 ## Licence
 
 PolyForm Noncommercial 1.0.0 — see [`LICENSE`](LICENSE). © 2026 Dr Sohil Momin.
+
+## Tests
+
+```
+node test-node.js
+0 passed, 0 failed
+```
