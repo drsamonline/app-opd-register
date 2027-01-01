@@ -17,9 +17,11 @@ let passed = 0, failed = 0, broke = 0;
 SUITES.forEach(function (name) {
   const run = spawnSync(process.execPath, [path.join(__dirname, "tests", name)], { encoding: "utf8", timeout: 300000 });
   const out = String(run.stdout || "") + String(run.stderr || "");
-  const re = /(\d+)\/(\d+) assertions passed/g;
+  /* The suite prints "✓ 141 passed, 0 failed". The runner looked for "N/M assertions passed", so it
+   * counted 0 and the README was edited to state 0 — a number that says nothing. */
+  const re = /(\d+) passed, (\d+) failed/g;
   let m;
-  while ((m = re.exec(out))) { passed += Number(m[1]); failed += Number(m[2]) - Number(m[1]); }
+  while ((m = re.exec(out))) { passed += Number(m[1]); failed += Number(m[2]); }
   if (run.status !== 0) {
     broke++;
     console.error(name + " exited " + run.status);

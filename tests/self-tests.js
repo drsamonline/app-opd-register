@@ -79,7 +79,11 @@ eq('age: junk is null', NS.ageYears('unknown'), null);
 /* ---------- a date typed as an age ---------- */
 const thisYear = new Date().getFullYear();
 eq('dob: dd/mm/yyyy becomes years', NS.normaliseAge('01/01/' + (thisYear - 30)), '30');
-eq('dob: yyyy-mm-dd becomes years', NS.normaliseAge((thisYear - 40) + '-06-15'), '40');
+/* A date 40 years and a month ago: the age is 40 on any day of the year. A fixed month (this file had
+ * '-06-15') read 39 from January to June — the assertion passed in December and failed on 1 January. */
+const d40 = new Date(); d40.setFullYear(d40.getFullYear() - 40); d40.setMonth(d40.getMonth() - 1);
+const iso40 = d40.getFullYear() + '-' + String(d40.getMonth() + 1).padStart(2, '0') + '-' + String(d40.getDate()).padStart(2, '0');
+eq('dob: yyyy-mm-dd becomes years', NS.normaliseAge(iso40), '40');
 eq('dob: a plain age is left alone', NS.normaliseAge('34'), '34');
 eq('dob: 6 mo is left alone', NS.normaliseAge('6 mo'), '6 mo');
 eq('dob: impossible date is left alone', NS.normaliseAge('31/02/1990'), '31/02/1990');

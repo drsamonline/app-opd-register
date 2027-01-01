@@ -83,9 +83,15 @@
     if (mo < 1 || mo > 12 || d < 1 || d > 31) return s;
     var dt = new Date(y, mo - 1, d);
     if (isNaN(dt.getTime()) || dt.getMonth() !== mo - 1) return s;
-    var years = (Date.now() - dt.getTime()) / (365.2425 * 864e5);
+    /* Calendar years, not days divided by 365.2425. The division read one year low on a birthday:
+     * 1997-01-01 to 2027-01-01 is 10957 days, 10957 / 365.2425 = 29.9993, floored to 29 — a patient's
+     * age fell by a year on the morning of their birthday. */
+    var now = new Date();
+    var years = now.getFullYear() - y;
+    var mdiff = now.getMonth() - (mo - 1);
+    if (mdiff < 0 || (mdiff === 0 && now.getDate() < d)) years -= 1;
     if (years < 0 || years >= 130) return s;
-    return String(Math.floor(years));
+    return String(years);
   }
 
   /* department bucket: med / surg / gyn / ped / '' */
